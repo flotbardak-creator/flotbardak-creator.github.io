@@ -80,13 +80,14 @@ footer{margin-top:28px;text-align:center;color:var(--mut);font-size:14px;border-
 const B="https://flotbardak-creator.github.io/";
 const APPS=[
  ["Delta-chief","Delta Chief mate","Тренажёр к тесту старпома (500–3000 и 3000+): 500 вопросов, экзамен на время, работа над ошибками","#1f5f99"],
+ ["COLREG","МППСС-72","Тест по МППСС-72 (Дельта): экзамен, тренировка, практика, справочник правил","#1f5f99"],
  ["imdg-flotbardak","IMDG Flotbardak","Опасные грузы: класс по UN-номеру, сегрегация, знаки опасности, тренажёр","#b03a2e"],
  ["Almonac","Поправка компаса","Поправка компаса по светилам, журнал поправок, сверка с GPS","#1f5f99"],
  ["Planshet-Flotbardak-","Планшет","Маневренный планшет: расхождение с 1–5 целями","#1f5f99"],
  ["english-for-seafarers","English for seafarers","Морской английский: слова и фразы для работы на судне","#1f5f99"]
 ];
 document.getElementById("apps").innerHTML=APPS.map(([p,n,d])=>
- `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/icon-192.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
+ `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/icon-192.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='${B}Delta-chief/icon-192.png'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
 }
 </script>
 </body>
