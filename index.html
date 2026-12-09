@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flotbardak — приложения для моряков</title>
+<meta name="description" content="Бесплатные офлайн-приложения для моряков: тренажёр к тесту старпома, опасные грузы, поправка компаса, маневренный планшет, морской английский.">
+<meta property="og:title" content="Flotbardak — приложения для моряков">
+<meta property="og:description" content="Работают на телефоне без интернета. Android и iPhone.">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" href="https://flotbardak-creator.github.io/Delta-chief/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Стиль «морская карта»: бумага, тушь, синий картографический цвет */
+:root{--paper:#f4f1e8;--card:#fff;--ink:#1b2a3a;--mut:#5a6675;--line:#c9c1a8;--blue:#1f5f99;--red:#b03a2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "PT Sans",system-ui,sans-serif;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 32px;background:rgba(244,241,232,.92);min-height:100vh}
+header{display:flex;align-items:center;gap:14px;border-bottom:3px double var(--ink);padding-bottom:10px}
+h1{font-family:"PT Serif",Georgia,serif;font-size:clamp(28px,8vw,44px);margin:0;line-height:1;letter-spacing:.04em}
+.sub{color:var(--mut);margin:10px 0 18px}
+.rose{flex:none;width:56px;height:56px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+a.app{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;color:inherit;text-decoration:none;min-height:100%}
+a.app:last-child:nth-child(odd){grid-column:1/-1}
+a.app:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a.app:active{transform:scale(.99)}
+.ico{width:48px;height:48px;border-radius:10px;display:block;background:#0b4f5c}
+.nm{font-family:"PT Serif",Georgia,serif;font-weight:700;font-size:17px;line-height:1.2;margin-top:4px}
+.ds{font-size:14px;color:var(--mut);flex:1}
+.go{color:var(--blue);font-weight:700;font-size:15px}
+h2{font-family:"PT Serif",Georgia,serif;font-size:22px;margin:28px 0 10px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.box h3{margin:0 0 6px;font-size:17px}
+.box ol{margin:0;padding-left:20px}.box li{margin:3px 0}
+.warn{border-left:4px solid var(--red);background:#fff;border-radius:0;padding:12px 14px;margin-top:12px}
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:14px;border-top:3px double var(--ink);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="rose" viewBox="0 0 100 100" aria-hidden="true">
+<circle cx="50" cy="50" r="46" fill="none" stroke="#1b2a3a" stroke-width="2"/>
+<circle cx="50" cy="50" r="38" fill="none" stroke="#1b2a3a" stroke-width="1"/>
+<path d="M50 6 L57 50 L50 94 L43 50Z" fill="#1b2a3a"/>
+<path d="M6 50 L50 43 L94 50 L50 57Z" fill="#1f5f99"/>
+<path d="M50 6 L57 50 L50 50Z" fill="#b03a2e"/>
+<circle cx="50" cy="50" r="4" fill="#f4f1e8" stroke="#1b2a3a" stroke-width="2"/>
+</svg>
+<h1>FLOTBARDAK</h1>
+</header>
+<p class="sub">Приложения для моряков. Работают на телефоне без интернета — Android и iPhone.</p>
+
+<div class="grid" id="apps"></div>
+
+<h2>Как установить</h2>
+<div class="steps">
+<div class="box"><h3>Android</h3><ol>
+<li>Откройте ссылку на приложение в <b>Chrome</b>.</li>
+<li>Меню <b>⋮</b> → <b>«Установить приложение»</b> (или «Добавить на главный экран»).</li>
+<li>Один раз откройте приложение с иконки при интернете — дальше оно работает офлайн.</li></ol></div>
+<div class="box"><h3>iPhone</h3><ol>
+<li>Откройте ссылку в <b>Safari</b>.</li>
+<li>Кнопка <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>.</li>
+<li>Один раз откройте приложение с иконки при интернете — дальше оно работает офлайн.</li></ol></div>
+</div>
+<div class="warn"><b>Открыли из Telegram или ВКонтакте?</b> Их встроенный браузер не устанавливает приложения. Нажмите <b>⋮</b> (или <b>…</b>) → <b>«Открыть в браузере»</b> и установите оттуда.</div>
+
+<footer>Автор — Flotbardak</footer>
+</div>
+<script>
+{
+const B="https://flotbardak-creator.github.io/";
+const APPS=[
+ ["Delta-chief","Delta Chief mate","Тренажёр к тесту старпома (500–3000 и 3000+): 500 вопросов, экзамен на время, работа над ошибками","#1f5f99"],
+ ["imdg-flotbardak","IMDG Flotbardak","Опасные грузы: класс по UN-номеру, сегрегация, знаки опасности, тренажёр","#b03a2e"],
+ ["Almonac","Поправка компаса","Поправка компаса по светилам, журнал поправок, сверка с GPS","#1f5f99"],
+ ["Planshet-Flotbardak-","Планшет","Маневренный планшет: расхождение с 1–5 целями","#1f5f99"],
+ ["english-for-seafarers","English for seafarers","Морской английский: слова и фразы для работы на судне","#1f5f99"]
+];
+document.getElementById("apps").innerHTML=APPS.map(([p,n,d])=>
+ `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/icon-192.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
+}
+</script>
+</body>
+</html>
