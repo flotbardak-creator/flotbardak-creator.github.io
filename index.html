@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flotbardak — приложения для моряков</title>
-<meta name="description" content="Бесплатные офлайн-приложения для моряков: тренажёр к тесту старпома, тренажёр для матроса, транспортная безопасность, опасные грузы, навалочные грузы, поправка компаса, маневренный планшет, морской английский.">
+<meta name="description" content="Бесплатные офлайн-приложения для моряков: тренажёр к тесту старпома, тренажёр для матроса, транспортная безопасность, опасные грузы, навалочные грузы, поправка компаса, маневренный планшет, морской английский, подготовка к собеседованию.">
 <meta property="og:title" content="Flotbardak — приложения для моряков">
 <meta property="og:description" content="Работают на телефоне без интернета. Android и iPhone.">
 <meta name="theme-color" content="#f4f1e8">
@@ -87,7 +87,8 @@ const APPS=[
  ["IMSBC","IMSBC flotbardak","Навалочные грузы (МКМПНГ): 154 вопроса, экзамен на время, карточки, справочник на 61 груз","#b03a2e"],
  ["Almonac","Поправка компаса","Поправка компаса по светилам, журнал поправок, сверка с GPS","#1f5f99"],
  ["Planshet-Flotbardak-","Планшет","Маневренный планшет: расхождение с 1–5 целями","#1f5f99"],
- ["english-for-seafarers","English for seafarers","Морской английский: слова и фразы для работы на судне","#1f5f99"]
+ ["english-for-seafarers","English for seafarers","Морской английский: слова и фразы для работы на судне","#1f5f99"],
+ ["Interview-question","Interview question","Подготовка к морскому собеседованию: 546 вопросов, 16 разделов — навигация, МППСС, остойчивость, груз. 3 дня бесплатно, далее 100 ₽","#1f5f99"]
 ];
 document.getElementById("apps").innerHTML=APPS.map(([p,n,d])=>
  `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/icon-192.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='${B}Delta-chief/icon-192.png'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
