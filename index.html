@@ -88,10 +88,11 @@ const APPS=[
  ["Almonac","Поправка компаса","Поправка компаса по светилам, журнал поправок, сверка с GPS","#1f5f99"],
  ["Planshet-Flotbardak-","Планшет","Маневренный планшет: расхождение с 1–5 целями","#1f5f99"],
  ["english-for-seafarers","English for seafarers","Морской английский: слова и фразы для работы на судне","#1f5f99"],
- ["Interview-question","Interview question","Подготовка к морскому собеседованию: 546 вопросов, 16 разделов — навигация, МППСС, остойчивость, груз. 3 дня бесплатно, далее 100 ₽","#1f5f99"]
+ ["Interview-question","Interview question","Подготовка к морскому собеседованию: 546 вопросов, 16 разделов — навигация, МППСС, остойчивость, груз. 3 дня бесплатно, далее 100 ₽","#1f5f99"],
+ ["chess-chicherina","Шахматы на Чичерина","Шахматы с друзьями вместо фигур. От 6 лет и старше","#1f5f99","queen-192.png"]
 ];
-document.getElementById("apps").innerHTML=APPS.map(([p,n,d])=>
- `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/icon-192.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='${B}Delta-chief/icon-192.png'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
+document.getElementById("apps").innerHTML=APPS.map(([p,n,d,,i="icon-192.png"])=>
+ `<a class="app" href="${B}${p}/"><img class="ico" src="${B}${p}/${i}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${B}Delta-chief/icon-192.png'"><span class="nm">${n}</span><span class="ds">${d}</span><span class="go">Открыть →</span></a>`).join("");
 }
 </script>
 </body>
