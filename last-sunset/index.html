@@ -30,7 +30,7 @@ footer div{display:flex;gap:10px;pointer-events:auto}footer button{flex:1;min-wi
 h2{font:400 26px/1.1 "Ruslan Display",Georgia,serif;margin:0 0 6px}
 fieldset{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}fieldset.two{grid-template-columns:1fr 1fr}legend{padding:0;margin-bottom:6px;color:#f3d9c4}
 fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inset:0}fieldset span{display:grid;place-items:center;min-height:46px;border-radius:10px;background:#43191f;font-weight:700;font-size:15px}fieldset input:checked+span{background:var(--gold);color:var(--deep)}
-.sw{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:12px}.sw input{width:26px;height:26px;accent-color:var(--gold)}
+.sw{display:flex;align-items:center;justify-content:space-between;min-height:42px;gap:12px}.sw input{width:26px;height:26px;accent-color:var(--gold)}
 .sw input[type=range]{width:52%;height:36px}.row{display:flex;gap:10px;margin-top:14px}.row button{flex:1}
 .sw b,.cr b{font-weight:400}.main{position:fixed;inset:0;z-index:3;overflow:auto;padding:14vh 20px 24px;display:flex;flex-direction:column;align-items:center;gap:26px;background:linear-gradient(#2a1016a6,#2a101640 38%,#2a1016d9 78%)}.main h2{font-size:clamp(38px,11.5vw,72px);line-height:1;text-align:center;text-wrap:balance;margin:0;text-shadow:0 2px 24px #2a1016}.main>div{width:100%;max-width:420px;margin-top:auto}#langs{display:grid;gap:10px}.main button{min-height:54px;font-size:18px}.main .row{margin-top:12px}.main fieldset{margin-top:18px}.main legend{font-size:17px;color:var(--ink)}.main fieldset span{min-height:50px;font-size:16px;background:#43191fe6}#lvh{margin:10px 0 0;min-height:1.4em;color:#f3d9c4;font-size:15px}.main button.bk{flex:0 0 auto}.cr{margin:0;max-width:420px;font-size:12px;color:#e2c6b4}#off{text-align:center;font-size:13px}#inst{background:#43191f;width:100%;max-width:420px}#m1{gap:14px}.cr a{color:var(--gold)}.menu header,.menu footer{display:none}
 @media(max-height:620px){.main{padding-top:5vh;gap:14px}}
@@ -54,6 +54,7 @@ fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inse
 <fieldset class="two" id="vf"><legend data-t="view"></legend><label><input type="radio" name="cam" value="1"><span data-t="close"></span></label><label><input type="radio" name="cam" value="0"><span data-t="far"></span></label></fieldset>
 <fieldset class="two" id="gf"><legend data-t="gf"></legend><label><input type="radio" name="gfx" value="0"><span data-t="g0"></span></label><label><input type="radio" name="gfx" value="1"><span data-t="g1"></span></label></fieldset>
 <label class="sw" id="ff" style="margin-top:10px"><b data-t="fights"></b><input type="checkbox" id="fights"></label>
+<label class="sw" id="bf"><b data-t="blood"></b><input type="checkbox" id="blood"></label>
 <label class="sw"><b data-t="snd"></b><input type="checkbox" id="snd"></label>
 <label class="sw"><b data-t="mus"></b><input type="range" id="mus" min="0" max="100" step="5"></label>
 <div class="row"><button id="whob" data-t="whoT"></button></div><div class="row"><button id="close" class="k" data-t="resume"></button></div>
