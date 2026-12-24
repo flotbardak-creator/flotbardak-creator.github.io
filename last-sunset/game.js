@@ -557,7 +557,8 @@ document.addEventListener('visibilitychange',()=>{for(const c of[MC,AC])if(c)doc
 
 // Скорость: считаем кадры в движении и при нужде упрощаем картинку
 let fa=0,fn=0,q0=0,low=0;const QL=[Math.min(devicePixelRatio,2),Math.min(devicePixelRatio,1.5),1.15,.9];
-function perf(dt,act){if(!act||dt>.4){return}fa+=dt;fn++;if(fa<1.5)return;const f=fn/fa;fa=fn=0;$('fps').textContent=Math.round(f)+tr('fps');if(TESTN)return;if(f<27)low++;else low=0;if(low>=2&&cfg.gfx&&cfg.ga){low=0;gfx(0,1);return}if(low>=2&&q0<QL.length-1){q0++;low=0;R.setPixelRatio(QL[q0]);R.setSize(innerWidth,innerHeight,false)}}
+const FPS=location.search.includes('fps'); // число кадров видно только по ссылке с ?fps
+function perf(dt,act){if(!act||dt>.4){return}fa+=dt;fn++;if(fa<1.5)return;const f=fn/fa;fa=fn=0;if(FPS)$('fps').textContent=Math.round(f)+tr('fps');if(TESTN)return;if(f<27)low++;else low=0;if(low>=2&&cfg.gfx&&cfg.ga){low=0;gfx(0,1);return}if(low>=2&&q0<QL.length-1){q0++;low=0;R.setPixelRatio(QL[q0]);R.setSize(innerWidth,innerHeight,false)}}
 
 addEventListener('resize',()=>{size();if(!cine)homeB()});size();homeB();light();
 const oops=e=>{console.error(e);$('load').hidden=false;$('load').textContent=tr('err')};
