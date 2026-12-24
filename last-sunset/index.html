@@ -37,10 +37,12 @@ fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inse
 :lang(zh){font-family:"PT Sans","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}:lang(zh) h1,:lang(zh) h2{font-weight:700;letter-spacing:.04em}
 @media(max-height:760px){#langs button{min-height:48px}}
 .sheet p{margin:14px 0 0;font-size:13px;color:#f3d9c4}.sheet a{color:var(--gold)}
+.tk{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;line-height:24px;text-shadow:0 1px 6px #2a1016}.tk b{font-weight:400;min-width:70px}.tk span{display:flex;padding-left:12px}.tk img{margin-left:-12px;filter:drop-shadow(0 1px 2px #2a1016aa)}.tk img.g{margin-left:-4px}.tk i{font-style:normal;font-weight:700;color:var(--gold)}
+#who{z-index:5}#whos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}#whos div{background:#43191f;border-radius:12px;padding:0 6px 10px;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center}#whos img[width="220"]{width:100%;height:auto;max-width:150px;display:block}#whos b{display:flex;align-items:center;gap:2px;margin-left:-6px;font-size:15px;line-height:1.2}#whos small{font-size:13px;line-height:1.25;color:#f3d9c4;margin-top:3px}#whos .kg{position:relative}#whos .kg::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:12px}@media(max-height:480px) and (min-width:640px){#who>div{max-width:820px}#whos{grid-template-columns:repeat(6,1fr)}#who .row{margin-top:10px}#who p{margin-top:6px}}
 #load{position:fixed;z-index:3;inset:0;display:grid;place-content:center;text-align:center;font-size:18px;background:#4a3a55;padding:24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1 data-t="title">Последний закат</h1><div id="fps" ></div></header>
+<header><div><h1 data-t="title">Последний закат</h1><div id="tk0" class="tk" role="img" hidden></div><div id="tk1" class="tk" role="img" hidden></div></div><div id="fps"></div></header>
 <div id="cut"></div>
 <footer><p id="st" role="status" style="margin-top:0"></p><div><button id="undo" data-t="undo" disabled></button><button id="skip" class="k" data-t="skip" hidden></button><button id="menu" data-t="menu"></button></div></footer>
 <div id="load" role="status">…</div>
@@ -54,8 +56,9 @@ fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inse
 <label class="sw" id="ff" style="margin-top:10px"><b data-t="fights"></b><input type="checkbox" id="fights"></label>
 <label class="sw"><b data-t="snd"></b><input type="checkbox" id="snd"></label>
 <label class="sw"><b data-t="mus"></b><input type="range" id="mus" min="0" max="100" step="5"></label>
-<div class="row"><button id="close" class="k" data-t="resume"></button></div>
+<div class="row"><button id="whob" data-t="whoT"></button></div><div class="row"><button id="close" class="k" data-t="resume"></button></div>
 <div class="row"><button id="new" data-t="new"></button><button id="home" data-t="board"></button><button id="exit" data-t="exit"></button></div></div></div>
+<div id="who" class="sheet" role="dialog" aria-labelledby="wht" hidden><div><h2 id="wht" data-t="whoT"></h2><p data-t="whoP"></p><div id="whos"></div><div class="row"><button id="whok" class="k" data-t="whoK"></button></div></div></div>
 <main id="m1" class="main" hidden><h2 data-t="title"></h2><div id="langs"></div><button id="inst" hidden></button><p id="off" class="cr" role="status"></p><p class="cr"><b data-t="models"></b>: <a href="https://sketchfab.com/3d-models/shadow-assassin-dual-curved-daggers-eec4d25925e94408a80053246bbcaa33">Shadow Assassin</a>, <a href="https://sketchfab.com/3d-models/crimson-death-knight-dual-falchions-08a29190cc7d458dbaf1085991520ef5">Crimson Death Knight</a>, <a href="https://sketchfab.com/3d-models/night-hunter-assassin-dark-fantasy-fae113f949fe49c28d5b82dceb830e05">Night Hunter Assassin</a>, <a href="https://sketchfab.com/3d-models/dark-evil-centaur-warrior-with-sword-0e8b606742ed4060a5086ca097b7bf08">Dark Evil Centaur</a> (Pigcraft), <a href="https://sketchfab.com/3d-models/vantheryn-the-crimson-veil-405998a014eb41d2b019ca311a071929">VANTHERYN</a> (Atahan3D), <a href="https://sketchfab.com/3d-models/bulky-knight-002a90cbf12941b792f9685546a7502c">Bulky Knight</a> (Arthur Krut), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <b data-t="mod"></b></p></main>
 <main id="m2" class="main" hidden><h2 data-t="title"></h2><div>
 <fieldset class="two"><legend data-t="side"></legend><label><input type="radio" name="side" value="1"><span data-t="white"></span></label><label><input type="radio" name="side" value="0"><span data-t="black"></span></label></fieldset>

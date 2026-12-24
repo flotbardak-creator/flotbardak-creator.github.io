@@ -1,7 +1,7 @@
 // Установка на телефон, работа без связи, номер версии
 const T={ru:['Установить на телефон','Сохраняю игру на телефон для работы без интернета…','Игра сохранена на телефоне, интернет больше не нужен','Версия'],en:['Install on phone','Saving the game for offline play…','The game is saved on this device and works offline','Version'],de:['Auf dem Handy installieren','Spiel wird für offline gespeichert…','Das Spiel ist gespeichert und läuft ohne Internet','Version'],es:['Instalar en el teléfono','Guardando el juego para jugar sin internet…','El juego está guardado y funciona sin internet','Versión'],zh:['安装到手机','正在保存游戏以便离线使用…','游戏已保存，可离线使用','版本']};
 const st=document.getElementById('off'),bt=document.getElementById('inst');let s=0,ask=null;
-const draw=()=>{const t=T[document.documentElement.lang]||T.ru;st.textContent=(s?t[s]+'. ':'')+t[3]+' 0.7';bt.textContent=t[0];bt.hidden=!ask};
+const draw=()=>{const t=T[document.documentElement.lang]||T.ru;st.textContent=(s?t[s]+'. ':'')+t[3]+' 0.8';bt.textContent=t[0];bt.hidden=!ask};
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});draw();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;draw()});addEventListener('appinstalled',()=>{ask=null;draw()});
 bt.onclick=async()=>{const a=ask;ask=null;draw();a?.prompt()};
