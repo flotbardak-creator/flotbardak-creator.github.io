@@ -9,5 +9,6 @@
 - Bulky Knight, Arthur Krut, https://sketchfab.com/3d-models/bulky-knight-002a90cbf12941b792f9685546a7502c
 
 Часть движений: Adobe Mixamo.
+Звуки боя, лицензия CC0 1.0 (общественное достояние): Medieval Sound Effects (Ben Jaszczak, Brian Nelson), Kenney, rubberduck, Team Forbidden (Warfork), CaptSubtle, BB, wyzowl/plinkfx, а также foxen10, madklown и 0_ciz с Freesound.
 Three.js: лицензия MIT, lib/three/LICENSE.txt.
 Шрифты Ruslan Display и PT Sans: лицензия SIL Open Font License 1.1 (https://openfontlicense.org).
