@@ -1,0 +1,13 @@
+Последний закат (The Last Sunset)
+
+3D-модели, лицензия CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Модели облегчены, перекрашены, получили скелет и движения.
+- Shadow Assassin - Dual Curved Daggers, Pigcraft, https://sketchfab.com/3d-models/shadow-assassin-dual-curved-daggers-eec4d25925e94408a80053246bbcaa33
+- Crimson Death Knight - Dual Falchions, Pigcraft, https://sketchfab.com/3d-models/crimson-death-knight-dual-falchions-08a29190cc7d458dbaf1085991520ef5
+- Night Hunter Assassin - Dark Fantasy, Pigcraft, https://sketchfab.com/3d-models/night-hunter-assassin-dark-fantasy-fae113f949fe49c28d5b82dceb830e05
+- Dark Evil Centaur Warrior with Sword, Pigcraft, https://sketchfab.com/3d-models/dark-evil-centaur-warrior-with-sword-0e8b606742ed4060a5086ca097b7bf08
+- VANTHERYN // The Crimson Veil, Atahan3D, https://sketchfab.com/3d-models/vantheryn-the-crimson-veil-405998a014eb41d2b019ca311a071929
+- Bulky Knight, Arthur Krut, https://sketchfab.com/3d-models/bulky-knight-002a90cbf12941b792f9685546a7502c
+
+Часть движений: Adobe Mixamo.
+Three.js: лицензия MIT, lib/three/LICENSE.txt.
+Шрифты Ruslan Display и PT Sans: лицензия SIL Open Font License 1.1 (https://openfontlicense.org).
