@@ -560,7 +560,7 @@ const need=async k=>{if(ready[k])return true;say(tr('wait'));try{await Promise.r
 
 // Кадр боя: откуда идёт нападающий, где стоит жертва
 function frame(vx,vz,y){yA=y;dir[0]=Math.sin(y);dir[1]=Math.cos(y);sd[0]=Math.cos(y);sd[1]=-Math.sin(y);OV[0]=vx;OV[1]=vz;O[0]=vx-dir[0]*D;O[1]=vz-dir[1]*D;for(const m of[wave,beam]){m.position.x=vx;m.position.z=vz}}
-const STQ=1.32; // шаг быстрее обычного
+const STQ=1.32,STB=1.23; // шаг быстрее обычного
 let hideV=false,fin=null,fast=1,skip=false;
 function bind(k,w,vk){blReset();whiteHits=!!w;VK=k!='pawn'&&vk&&vk!='pawn'?vk:null;if(k=='pawn'&&vk&&vk!='pawn'){def=true;kind=vk}else{def=false;kind=k}reset();hideV=!vk;if(hideV)V.root.visible=false}
 function clear(){blReset();cur=null;for(const f of[...F||[],...X4,...[Q,K,RK,BI,KN].flatMap(x=>x||[])]){f.root.visible=false;f.u.uD.value=f.u.uC.value=0;f.clip(null);if(f.crown)f.crown.g.visible=false}for(const a of AR)a?.vis(false);trR.h=[];trL.h=[];SW=[];hideV=true}
@@ -618,7 +618,7 @@ ctl.enablePan=true;ctl.screenSpacePanning=false;ctl.maxPolarAngle=1.45;ctl.rotat
 function tick(dt){mood();if(wantTop!==null&&!cur&&!tw&&!battle)setTop(wantTop);clock+=dt;UT.value=clock;let mv=false;
   if(tw){tw.u+=dt/tw.T;const u=Math.min(1,tw.u);tw.f(u);mv=true;if(u>=1){const r=tw.r;tw=null;r?.()}}
   {let ch=0;for(const q of list){const T1=q.ft||0;if(q.ft!==undefined&&q.f!=T1&&!q.hid){q.f=T1?Math.min(1,q.f+dt*2.2):Math.max(0,q.f-dt*2.2);ch=1}}if(ch){draw();mv=true}}
-  let g1=dt;if(cur){mv=true;const c=cur;if(c.name=='step')g1*=fast*(c.hop&&A.kind.cent?1.18:STQ);else{let w=0;for(const[a,b]of c.walk||[])w=Math.max(w,clamp((t-a)/.18)*clamp((b-t)/.22));g1*=1+(STQ-1)*w}for(const[a,b,s]of c.slow||[])if(t>=a&&t<b)g1=dt*s;if(blHs>0){blHs-=dt;g1=Math.min(g1,dt*.07)}else if(slU<1.3)g1=Math.min(g1,dt*slK());const n=skip?c.end:Math.min(t+g1,c.end);dtg=n-t;t=n;if(!skip){pose();if(hideV)V.root.visible=false;for(const[i,e]of(c.ev||[]).entries())if(t>=e[0]&&!fired.has(i)){fired.add(i);if(e[1]=='dland'){boom();dust(A.root.position.x,A.root.position.z,16,.8);shake=.03}else fire(e[1]);if(e[1]=='cut'||e[1]=='xcut'||e[1]=='vsplit')pose()}}
+  let g1=dt;if(cur){mv=true;const c=cur;if(c.name=='step')g1*=fast*(c.hop&&A.kind.cent?(battle?1.13:1.18):battle?STB:STQ);else{let w=0;for(const[a,b]of c.walk||[])w=Math.max(w,clamp((t-a)/.18)*clamp((b-t)/.22));g1*=1+(STB-1)*w}for(const[a,b,s]of c.slow||[])if(t>=a&&t<b)g1=dt*s;if(blHs>0){blHs-=dt;g1=Math.min(g1,dt*.07)}else if(slU<1.3)g1=Math.min(g1,dt*slK());const n=skip?c.end:Math.min(t+g1,c.end);dtg=n-t;t=n;if(!skip){pose();if(hideV)V.root.visible=false;for(const[i,e]of(c.ev||[]).entries())if(t>=e[0]&&!fired.has(i)){fired.add(i);if(e[1]=='dland'){boom();dust(A.root.position.x,A.root.position.z,16,.8);shake=.03}else fire(e[1]);if(e[1]=='cut'||e[1]=='xcut'||e[1]=='vsplit')pose()}}
     if(c.kill&&t>=c.kill[0]){const v=c.kill[1];if(!v.f){crumble(v);shake=.03}v.f=Math.min(1,v.f+dtg*1.5+.001);draw()}
     if(!skip){A.root.updateMatrixWorld(true);V.root.updateMatrixWorld(true);const on=r=>r&&t>r[0]&&t<r[1];trR.step(on(c.trail)||on(c.trail2)||on(c.trail3)?A:on(c.trailV)?V:null,t);trL.step(on(c.trailL)?A:null,t,true);A.cloth?.step(g1);if((def||VK)&&!hideV)V.cloth?.step(g1);if(A.bow)bowStep(g1)}
     if(t>=c.end||skip){done+=dt;if(skip||c.name=='step'||done>.35){const r=fin;fin=null;r?.()}}}else dtg=0;
