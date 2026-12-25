@@ -10,5 +10,7 @@
 
 Часть движений: Adobe Mixamo.
 Звуки боя, лицензия CC0 1.0 (общественное достояние): Medieval Sound Effects (Ben Jaszczak, Brian Nelson), Kenney, rubberduck, Team Forbidden (Warfork), CaptSubtle, BB, wyzowl/plinkfx, а также foxen10, madklown и 0_ciz с Freesound.
+Копыта: "Horse gallop", Alan McKinney (alanmcki), https://freesound.org/s/403026/, лицензия CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Запись нарезана на отдельные удары.
+Часть звуков: проекты LibreQuake (https://github.com/lavenderdotpet/LibreQuake) и Freedoom (https://freedoom.github.io), лицензия BSD из трёх пунктов, полный текст в файлах licenses/librequake.txt и licenses/freedoom.txt.
 Three.js: лицензия MIT, lib/three/LICENSE.txt.
 Шрифты Ruslan Display и PT Sans: лицензия SIL Open Font License 1.1 (https://openfontlicense.org).
