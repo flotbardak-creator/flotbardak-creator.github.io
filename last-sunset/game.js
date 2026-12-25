@@ -596,7 +596,7 @@ function bounce(){au()}
 // Камера партии
 const BF=46;let view=cfg.side;
 function homeB(){if(topOn){cam.up.set(0,0,cfg.side?-1:1);const a=innerWidth/innerHeight,h=Math.tan(BF*PI/360);cam.position.set(0,Math.max((4*S+.36)/(h*a),(4*S+.36)/(h*.72)),0);cam.lookAt(0,0,0);free=true;return}cam.up.set(0,1,0);const a=innerWidth/innerHeight,h=Math.tan(BF*PI/360),dz=Math.max(4.7*S/(h*a)+.15,5.6*S/h*(a<.8?.8:.98)),s=cfg.side?1:-1,e=a<.8?.98:.80;ctl.target.set(0,.2,(a<.8?.15:.75)*s);cam.position.set(0,Math.sin(e)*dz+.2,Math.cos(e)*dz*s);free=true}
-function bcam(dt){const fv=cine?38:BF;if(cam.fov!=fv){cam.fov=fv;cam.updateProjectionMatrix()}if(cine){slCam();camera(dt);slCam2(dt);return}slSv=null;if(topOn){cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.03,innerWidth,innerHeight);return}ctl.update();const T0=ctl.target;T0.x=clamp(T0.x,-4,4);T0.z=clamp(T0.z,-4,4);T0.y=clamp(T0.y,0,1.2);if(cam.position.length()>27.5)cam.position.setLength(27.5);
+function bcam(dt){const fv=cine?38:BF;if(cam.fov!=fv){cam.fov=fv;cam.updateProjectionMatrix()}if(cine){if(!A)return;slCam();camera(dt);slCam2(dt);return}slSv=null;if(topOn){cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.03,innerWidth,innerHeight);return}ctl.update();const T0=ctl.target;T0.x=clamp(T0.x,-4,4);T0.z=clamp(T0.z,-4,4);T0.y=clamp(T0.y,0,1.2);if(cam.position.length()>27.5)cam.position.setLength(27.5);
   if(shake>.0005){cam.position.y+=rn(shake*.4);shake*=Math.exp(-dt*9)}pm.uniforms.h.value=R.domElement.height/Math.tan(cam.fov*PI/360)/2;cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.02,innerWidth,innerHeight)}
 ctl.enablePan=true;ctl.screenSpacePanning=false;ctl.maxPolarAngle=1.45;ctl.rotateSpeed=.7;
 
