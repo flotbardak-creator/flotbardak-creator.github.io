@@ -1,6 +1,6 @@
 // Слой ВКонтакте: язык, сохранение между устройствами, реклама, звук при сворачивании, «Поделиться», поддержка
 const PF=window.PF={id:'vk',age:16},B=window.vkBridge,Q=new URLSearchParams(location.search);
-const SUPPORT=''; // страница или сообщество для вопросов игроков
+const SUPPORT='https://vk.me/club244548316'; // страница или сообщество для вопросов игроков
 const ask=(m,p={},ms=4000)=>Promise.race([B.send(m,p),new Promise((_,n)=>setTimeout(n,ms,new Error(m+': нет ответа')))]);
 document.documentElement.classList.add('vk');if(/mobile/.test(Q.get('vk_platform')||''))document.documentElement.classList.add('vkm');
 const l=(Q.get('vk_language')||'ru').slice(0,2);PF.lang=['en','de','es','zh'].includes(l)?l:'ru';
